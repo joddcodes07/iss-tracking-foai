@@ -42,7 +42,7 @@ export default function ISSTracker() {
       if (isManual) setLoading(true);
       setError(null);
       
-      const res = await axios.get('http://api.open-notify.org/iss-now.json');
+      const res = await axios.get('/api/iss-now');
       if (res.data.message === 'success') {
         const { latitude, longitude } = res.data.iss_position;
         const lat = parseFloat(latitude);
@@ -90,7 +90,7 @@ export default function ISSTracker() {
 
   const fetchAstronauts = useCallback(async () => {
     try {
-      const res = await axios.get('http://api.open-notify.org/astros.json');
+      const res = await axios.get('/api/astros');
       if (res.data.message === 'success') {
         const spacePeople = res.data.people.filter(p => p.craft === 'ISS');
         setAstronauts(spacePeople);
